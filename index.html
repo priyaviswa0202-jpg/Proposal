@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Only For You ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffb6c1, #87cefa);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.9);
+      padding: 40px;
+      border-radius: 30px;
+      text-align: center;
+      max-width: 650px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff4d6d;
+      font-size: 38px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      width: 70%;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      font-family: 'Pacifico', cursive;
+    }
+
+    .proposal {
+      display: none;
+    }
+
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      animation: float 6s infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-10vh); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOCK SCREEN -->
+<div class="box" id="lock">
+  <h1>Enter the love of my life’s name ❤️</h1>
+  <input type="text" id="pass" placeholder="Type here...">
+  <br>
+  <button onclick="check()">Unlock 💕</button>
+</div>
+
+<!-- PROPOSAL SCREEN -->
+<div class="box proposal" id="proposal">
+  <h1>Hey chellam! ❤️</h1>
+  <p>
+    It’s been almost a year we’re being together sharing love, care, anger,
+    anxiety, headache, depression and lot more.  
+    I don't want this to be only now.  
+    I want this to be forever so I just want to ask you...
+  </p>
+
+  <h2 style="color:#ff2f68;">
+    Will you marry me Thangame? 💍
+  </h2>
+
+  <button onclick="showMsg()">Yes 💖</button>
+  <button onclick="showMsg()">Yes 😘</button>
+
+  <h2 id="msg" style="display:none; color:#ff4d6d; font-family:Pacifico;">
+    Happy Propose Day Ammulu Kutty 💕
+  </h2>
+</div>
+
+<script>
+  function check() {
+    let value = document.getElementById("pass").value.toLowerCase();
+    if (value === "thangame") {
+      document.getElementById("lock").style.display = "none";
+      document.getElementById("proposal").style.display = "block";
+    } else {
+      alert("Wrong! Try again 😜");
+    }
+  }
+
+  function showMsg() {
+    document.getElementById("msg").style.display = "block";
+  }
+
+  for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    document.body.appendChild(heart);
+  }
+</script>
+
+</body>
+</html>
